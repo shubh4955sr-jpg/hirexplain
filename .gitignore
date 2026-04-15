@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+server/.env
+client/.env
+server/uploads
+coverage
+package-lock.json
+client/package-lock.json
+server/package-lock.json

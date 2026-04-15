@@ -1,0 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #07111f;
+  --panel: rgba(8, 18, 36, 0.74);
+  --panel-strong: rgba(8, 18, 36, 0.92);
+  --line: rgba(148, 163, 184, 0.14);
+  --line-strong: rgba(148, 163, 184, 0.22);
+  --text-soft: #93a4bf;
+  --text-strong: #edf4ff;
+  --brand-a: #6ee7d8;
+  --brand-b: #7cc6ff;
+  --brand-c: #f7b267;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(110, 231, 216, 0.13), transparent 24%),
+    radial-gradient(circle at 8% 18%, rgba(124, 198, 255, 0.15), transparent 20%),
+    radial-gradient(circle at 80% 75%, rgba(247, 178, 103, 0.08), transparent 16%),
+    linear-gradient(180deg, #08111f 0%, #07101d 45%, #050c18 100%);
+  color: #edf4ff;
+  letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.bg-hero-grid {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    radial-gradient(circle at top right, rgba(110, 231, 216, 0.11), transparent 26%),
+    radial-gradient(circle at 10% 30%, rgba(124, 198, 255, 0.11), transparent 22%),
+    linear-gradient(180deg, #08111f 0%, #050c18 100%);
+  background-size: 26px 26px, 26px 26px, auto, auto, auto;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(10, 19, 36, 0.84) 0%, rgba(7, 14, 28, 0.78) 100%);
+  backdrop-filter: blur(28px);
+  border: 1px solid var(--line);
+  box-shadow: 0 32px 100px rgba(2, 8, 23, 0.5);
+}
+
+.premium-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.74), rgba(9, 15, 29, 0.68));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02), 0 20px 60px rgba(2, 8, 23, 0.28);
+}
+
+.premium-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top right, rgba(110, 231, 216, 0.14), transparent 30%),
+    linear-gradient(135deg, rgba(110, 231, 216, 0.06), transparent 34%, rgba(124, 198, 255, 0.07));
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+.premium-card:hover::before {
+  opacity: 1;
+}
+
+.dashboard-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+
+.dashboard-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+
+.section-chip {
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.editorial-title {
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.soft-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.24), transparent);
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(110, 231, 216, 0.16);
+  background:
+    radial-gradient(circle at top right, rgba(110, 231, 216, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(10, 19, 36, 0.9), rgba(8, 14, 27, 0.8));
+  box-shadow: 0 28px 80px rgba(2, 8, 23, 0.38);
+}
+
+.stat-pill {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(16px);
+}
+
+.canva-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.animate-float {
+  animation: floatCard 5s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
